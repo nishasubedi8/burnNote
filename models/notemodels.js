@@ -14,17 +14,9 @@ const noteSchema = new mongoose.Schema({
         required: true,
         trim: true,
     },
-    content: {
-        type: String,
-        required: true,
-    },
     burnAfterRead: {
         type: Boolean,
         default: true,
-    },
-    viewed: {
-        type: Boolean,
-        default: false,
     },
     viewedAt: {
         type: Date,
@@ -37,9 +29,10 @@ const noteSchema = new mongoose.Schema({
 }, { timestamps: true });
 noteSchema.pre('save', function (next) {
     if (this.burnAfterRead && !this.expiresAt) {
-        this.expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // Set expiration to 24 hours from now
+        this.expiresAt = new Date(Date.now() + DAY_MS); // Set expiration to 24 hours from now
     }
     next();
 });
+noteSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 }); // TTL index for automatic deletion
 
 module.exports = mongoose.model('Note', noteSchema);
