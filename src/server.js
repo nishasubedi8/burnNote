@@ -1,7 +1,7 @@
 
-require('dotenv').config();
-const mongoose=require('mongoose'); 
-const express = require('express');
+import('dotenv').config();
+import  mongoose from ('mongoose'); 
+import express from ('express');
 
 const app=express();
 const PORT=process.env.PORT || 3000;

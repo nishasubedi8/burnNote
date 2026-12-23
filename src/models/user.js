@@ -1,7 +1,6 @@
-const express = require('express');
-//const pasth=require('path');
-const mongoose=require('mongoose');
-const bcrypt=require('bcrypt');
+import express from ('express');
+import  mongoose from ('mongoose');
+import bcrypt from ('bcrypt');
 
 
 const app=express();
