@@ -1,9 +1,7 @@
-import express from ('express');
-import  mongoose from ('mongoose');
-import bcrypt from ('bcrypt');
 
+import  mongoose from 'mongoose';
+import bcrypt from 'bcrypt';
 
-const app=express();
 const userSchema = new mongoose.Schema({
     username: {
         type: String,
@@ -20,6 +18,7 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true,
+        select: false,
         minlength: 6
     }
 }, {timestamps: true});
@@ -27,8 +26,7 @@ async function hashPassword(next) {
     if (this.isModified('password')) {
         const salt = await bcrypt.genSalt(10);
         this.password = await bcrypt.hash(this.password, salt);
-    }
-    next();
+    
 }
 userSchema.pre('save', hashPassword);
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.model('User', userSchema);}
